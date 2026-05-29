@@ -1,0 +1,41 @@
+{
+  "name": "prospect-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push"
+  },
+  "dependencies": {
+    "@mozilla/readability": "latest",
+    "@neondatabase/serverless": "latest",
+    "better-auth": "latest",
+    "cheerio": "latest",
+    "clsx": "latest",
+    "drizzle-orm": "latest",
+    "jsdom": "latest",
+    "lucide-react": "latest",
+    "nanoid": "latest",
+    "next": "^15.5.0",
+    "react": "latest",
+    "react-dom": "latest",
+    "server-only": "latest",
+    "turndown": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/jsdom": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/turndown": "latest",
+    "drizzle-kit": "latest",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.5.0",
+    "typescript": "latest"
+  }
+}
