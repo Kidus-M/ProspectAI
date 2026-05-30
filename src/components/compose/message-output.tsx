@@ -1,7 +1,7 @@
 "use client";
 
 import { Copy, Heart, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/rating";
 
@@ -14,6 +14,11 @@ export type MessageView = {
 
 export function MessageOutput({ message, onDelete }: { message?: MessageView; onDelete?: () => void }) {
   const [local, setLocal] = useState(message);
+
+  useEffect(() => {
+    setLocal(message);
+  }, [message]);
+
   if (!local) {
     return (
       <div className="card stack">

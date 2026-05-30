@@ -38,18 +38,23 @@ export function ComposeForm() {
   async function generate() {
     setLoading(true);
     setError("");
-    const response = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ offeringId, promptId, prospectId, adjustment })
-    });
-    const data = await response.json();
-    setLoading(false);
-    if (response.ok) {
-      setMessage(data.message);
-      return;
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ offeringId, promptId, prospectId, adjustment })
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setMessage(data.message ?? { content: data.content });
+        return;
+      }
+      setError(data.error || "Could not generate a message.");
+    } catch {
+      setError("Could not generate a message.");
+    } finally {
+      setLoading(false);
     }
-    setError(data.error || "Could not generate a message.");
   }
 
   async function remove() {

@@ -22,7 +22,7 @@ export class OpenRouterError extends Error {
 
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 const textModel = process.env.OPENROUTER_TEXT_MODEL || "deepseek/deepseek-v4-flash:free";
-const fallbackTextModels = (process.env.OPENROUTER_FALLBACK_TEXT_MODELS || "google/gemma-3-27b-it:free,qwen/qwen3-14b:free")
+const fallbackTextModels = (process.env.OPENROUTER_FALLBACK_TEXT_MODELS || "moonshotai/kimi-k2.6:free,nvidia/nemotron-nano-9b-v2:free")
   .split(",")
   .map((model) => model.trim())
   .filter(Boolean);
@@ -60,7 +60,7 @@ async function openRouter(messages: ChatMessage[], model = textModel) {
     } catch {
       message = detail;
     }
-    throw new OpenRouterError(message, response.status);
+    throw new OpenRouterError(`${model}: ${message}`, response.status);
   }
 
   const data = await response.json();
@@ -84,13 +84,19 @@ export async function generateMessage(systemPrompt: string, context: string, con
       return await openRouter(messages, model);
     } catch (error) {
       lastError = error;
-      if (!(error instanceof OpenRouterError) || error.status !== 429) {
+      if (!(error instanceof OpenRouterError) || !canTryNextModel(error)) {
         throw error;
       }
     }
   }
 
   throw lastError instanceof Error ? lastError : new Error("All OpenRouter text models failed.");
+}
+
+function canTryNextModel(error: OpenRouterError) {
+  if ([404, 429, 502, 503].includes(error.status)) return true;
+  const message = error.message.toLowerCase();
+  return message.includes("no endpoints found") || message.includes("no allowed providers") || message.includes("rate-limited");
 }
 
 export async function synthesizeProspectContext(sources: { sourceType: string; extractedContent: string }[]) {

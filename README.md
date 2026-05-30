@@ -80,7 +80,7 @@ BETTER_AUTH_SECRET="replace-with-a-random-secret"
 BETTER_AUTH_URL="http://localhost:3000"
 OPENROUTER_API_KEY=""
 OPENROUTER_TEXT_MODEL="deepseek/deepseek-v4-flash:free"
-OPENROUTER_FALLBACK_TEXT_MODELS="google/gemma-3-27b-it:free,qwen/qwen3-14b:free"
+OPENROUTER_FALLBACK_TEXT_MODELS="moonshotai/kimi-k2.6:free,nvidia/nemotron-nano-9b-v2:free"
 OPENROUTER_VISION_MODEL="google/gemma-4-26b-a4b-it:free"
 ```
 
@@ -142,7 +142,7 @@ ProspectAI uses OpenRouter through `src/lib/ai.ts`.
 - `extractFromScreenshot` uses a vision model to pull structured information from uploaded profile screenshots.
 - `explainConcept` provides short in-app explanations for key workflow concepts.
 
-If a text model is rate-limited with HTTP 429, the app automatically tries the comma-separated fallback models in `OPENROUTER_FALLBACK_TEXT_MODELS`.
+If a text model is rate-limited or has no available endpoint, the app automatically tries the comma-separated fallback models in `OPENROUTER_FALLBACK_TEXT_MODELS`.
 
 ## Source Extraction
 

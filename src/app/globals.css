@@ -265,11 +265,23 @@ h3 {
   width: 100%;
   min-height: 42px;
   color: var(--text);
+  color-scheme: dark;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.06);
   padding: 10px 12px;
   outline: none;
+}
+
+.select option,
+.select optgroup {
+  color: var(--text);
+  background: var(--panel-strong);
+}
+
+.select option:checked {
+  color: #050505;
+  background: var(--brand);
 }
 
 .textarea {
