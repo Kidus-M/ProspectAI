@@ -1,19 +1,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap");
 
 :root {
-  --bg: #0f1117;
-  --panel: rgba(26, 29, 46, 0.82);
-  --panel-strong: #1a1d2e;
-  --border: rgba(255, 255, 255, 0.1);
-  --text: #f8fafc;
-  --muted: #a7b0c0;
-  --soft: #d6dbea;
-  --brand: #7c3aed;
-  --brand-2: #3b82f6;
-  --green: #22c55e;
-  --amber: #f59e0b;
-  --danger: #ef4444;
-  --shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
+  --bg: #050505;
+  --panel: rgba(20, 20, 20, 0.88);
+  --panel-strong: #101010;
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #f7f7f7;
+  --muted: #a6a6a6;
+  --soft: #dedede;
+  --brand: #ffffff;
+  --brand-2: #b8b8b8;
+  --green: #d8d8d8;
+  --amber: #f2f2f2;
+  --danger: #c9c9c9;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
   --radius: 8px;
 }
 
@@ -30,8 +30,8 @@ body {
   margin: 0;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(124, 58, 237, 0.18), transparent 34rem),
-    radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.13), transparent 30rem),
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.09), transparent 34rem),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.05), transparent 30rem),
     var(--bg);
   font-family: Inter, system-ui, sans-serif;
 }
@@ -82,7 +82,7 @@ select {
   height: 100vh;
   padding: 24px;
   border-right: 1px solid var(--border);
-  background: rgba(15, 17, 23, 0.74);
+  background: rgba(5, 5, 5, 0.78);
   backdrop-filter: blur(18px);
 }
 
@@ -101,6 +101,7 @@ select {
   display: grid;
   place-items: center;
   border-radius: var(--radius);
+  color: #050505;
   background: linear-gradient(135deg, var(--brand), var(--brand-2));
   font-family: "JetBrains Mono", monospace;
 }
@@ -123,7 +124,7 @@ select {
 .nav a:hover,
 .nav a.active {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .main {
@@ -138,7 +139,7 @@ select {
   gap: 16px;
   padding: 0 32px;
   border-bottom: 1px solid var(--border);
-  background: rgba(15, 17, 23, 0.42);
+  background: rgba(5, 5, 5, 0.48);
   backdrop-filter: blur(18px);
 }
 
@@ -155,7 +156,7 @@ select {
 }
 
 .eyebrow {
-  color: var(--brand-2);
+  color: var(--soft);
   font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
@@ -230,7 +231,7 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: white;
+  color: #050505;
   background: linear-gradient(135deg, var(--brand), var(--brand-2));
   cursor: pointer;
   font-weight: 700;
@@ -242,13 +243,15 @@ h3 {
 }
 
 .button.secondary {
+  color: var(--text);
   background: rgba(255, 255, 255, 0.07);
   border-color: var(--border);
 }
 
 .button.danger {
-  background: rgba(239, 68, 68, 0.16);
-  border-color: rgba(239, 68, 68, 0.38);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .button:disabled {
@@ -277,7 +280,7 @@ h3 {
 .input:focus,
 .textarea:focus,
 .select:focus {
-  border-color: rgba(59, 130, 246, 0.7);
+  border-color: rgba(255, 255, 255, 0.58);
 }
 
 .label {
