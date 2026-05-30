@@ -23,6 +23,8 @@
     "next": "^15.5.0",
     "react": "latest",
     "react-dom": "latest",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "server-only": "latest",
     "turndown": "latest",
     "zod": "latest"

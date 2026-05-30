@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { truncate } from "@/lib/utils";
+import { Markdown } from "@/components/ui/markdown";
 
 export type PromptView = {
   id: string;
@@ -18,7 +18,7 @@ export function PromptCard({ prompt }: { prompt: PromptView }) {
           <h3 style={{ margin: 0 }}>{prompt.name}</h3>
           {prompt.isDefault ? <Badge>Default</Badge> : null}
         </div>
-        <p className="muted">{truncate(prompt.content, 220)}</p>
+        <Markdown content={prompt.content} className="muted markdown-preview" />
       </Card>
     </Link>
   );

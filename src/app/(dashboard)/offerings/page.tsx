@@ -1,17 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
+import { SkeletonGrid } from "@/components/ui/skeleton";
 import { OfferingCard, OfferingView } from "@/components/offerings/offering-card";
+import { useCachedFetch } from "@/hooks/use-cached-fetch";
 
 export default function OfferingsPage() {
-  const [offerings, setOfferings] = useState<OfferingView[]>([]);
-  useEffect(() => {
-    fetch("/api/offerings").then(async (response) => response.ok && setOfferings(await response.json()));
-  }, []);
+  const { data: offerings = [], loading } = useCachedFetch<OfferingView[]>("/api/offerings", []);
 
   return (
     <>
@@ -28,7 +26,9 @@ export default function OfferingsPage() {
           </Link>
         }
       />
-      {offerings.length ? (
+      {loading ? (
+        <SkeletonGrid />
+      ) : offerings.length ? (
         <div className="grid grid-3">{offerings.map((offering) => <OfferingCard key={offering.id} offering={offering} />)}</div>
       ) : (
         <div className="card">

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Toast } from "@/components/ui/toast";
+import { invalidateCachedFetch } from "@/hooks/use-cached-fetch";
 
 type Offering = {
   id?: string;
@@ -59,6 +60,8 @@ export function OfferingForm({ initial }: { initial?: Offering }) {
       setMessage(data.error || "Save failed.");
       return;
     }
+    invalidateCachedFetch("/api/offerings");
+    invalidateCachedFetch("/api/analytics");
     router.push("/offerings");
     router.refresh();
   }
@@ -66,6 +69,8 @@ export function OfferingForm({ initial }: { initial?: Offering }) {
   async function remove() {
     if (!initial?.id) return;
     await fetch(`/api/offerings/${initial.id}`, { method: "DELETE" });
+    invalidateCachedFetch("/api/offerings");
+    invalidateCachedFetch("/api/analytics");
     router.push("/offerings");
     router.refresh();
   }

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SourceInput, ProspectSourceDraft } from "@/components/prospects/source-input";
+import { invalidateCachedFetch } from "@/hooks/use-cached-fetch";
 
 type Prospect = {
   id?: string;
@@ -64,6 +65,8 @@ export function ProspectForm({ initial }: { initial?: Prospect }) {
       setMessage(data.error || "Could not save prospect.");
       return;
     }
+    invalidateCachedFetch("/api/prospects");
+    invalidateCachedFetch("/api/analytics");
     router.push("/prospects");
     router.refresh();
   }
@@ -73,6 +76,8 @@ export function ProspectForm({ initial }: { initial?: Prospect }) {
     if (loading) return;
     setLoading(true);
     await fetch(`/api/prospects/${initial.id}`, { method: "DELETE" });
+    invalidateCachedFetch("/api/prospects");
+    invalidateCachedFetch("/api/analytics");
     router.push("/prospects");
     router.refresh();
   }

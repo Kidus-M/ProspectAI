@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { invalidateCachedFetch } from "@/hooks/use-cached-fetch";
 
 export function ReplyInput({ conversationId, onCreated }: { conversationId: string; onCreated: () => void }) {
   const [content, setContent] = useState("");
@@ -19,6 +20,8 @@ export function ReplyInput({ conversationId, onCreated }: { conversationId: stri
     });
     setContent("");
     setLoading(false);
+    invalidateCachedFetch("/api/conversations");
+    invalidateCachedFetch("/api/analytics");
     onCreated();
   }
 

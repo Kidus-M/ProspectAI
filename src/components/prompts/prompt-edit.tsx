@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { PromptEditor } from "@/components/prompts/prompt-editor";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useCachedFetch } from "@/hooks/use-cached-fetch";
 
 export function PromptEdit({ id }: { id?: string }) {
-  const [prompt, setPrompt] = useState<any>();
-  useEffect(() => {
-    if (!id || id === "new") return;
-    fetch(`/api/prompts/${id}`).then(async (response) => response.ok && setPrompt(await response.json()));
-  }, [id]);
+  const promptKey = id && id !== "new" ? `/api/prompts/${id}` : null;
+  const { data: prompt, loading } = useCachedFetch<any>(promptKey);
+
   if (!id || id === "new") return <PromptEditor />;
-  return prompt ? <PromptEditor initial={prompt} /> : <div className="card muted">Loading prompt...</div>;
+  return prompt ? <PromptEditor initial={prompt} /> : loading ? <Skeleton lines={5} /> : <div className="card muted">Prompt not found.</div>;
 }

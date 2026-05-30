@@ -3,7 +3,9 @@
 import { Copy, Heart, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Markdown } from "@/components/ui/markdown";
 import { Rating } from "@/components/ui/rating";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export type MessageView = {
   id?: string;
@@ -12,12 +14,21 @@ export type MessageView = {
   isFavorite?: boolean;
 };
 
-export function MessageOutput({ message, onDelete }: { message?: MessageView; onDelete?: () => void }) {
+export function MessageOutput({ message, loading, onDelete }: { message?: MessageView; loading?: boolean; onDelete?: () => void }) {
   const [local, setLocal] = useState(message);
 
   useEffect(() => {
     setLocal(message);
   }, [message]);
+
+  if (loading) {
+    return (
+      <div className="card stack">
+        <h2>Generated message</h2>
+        <Skeleton lines={6} style={{ boxShadow: "none" }} />
+      </div>
+    );
+  }
 
   if (!local) {
     return (
@@ -56,7 +67,7 @@ export function MessageOutput({ message, onDelete }: { message?: MessageView; on
           ) : null}
         </div>
       </div>
-      <div className="message">{local.content}</div>
+      <Markdown content={local.content} className="message" />
       <Rating value={local.rating ?? 0} onChange={(rating) => patch({ rating })} />
     </div>
   );

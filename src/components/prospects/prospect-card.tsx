@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { truncate } from "@/lib/utils";
+import { Markdown } from "@/components/ui/markdown";
 
 export type ProspectView = {
   id: string;
@@ -23,7 +23,7 @@ export function ProspectCard({ prospect }: { prospect: ProspectView }) {
             {[prospect.title, prospect.company].filter(Boolean).join(" at ") || "No title yet"}
           </p>
         </div>
-        <p className="muted">{truncate(prospect.synthesizedContext || prospect.notes, 180)}</p>
+        <Markdown content={prospect.synthesizedContext || prospect.notes || "No context yet"} className="muted markdown-preview" />
         <Badge>{prospect.sources?.length ?? 0} sources</Badge>
       </Card>
     </Link>

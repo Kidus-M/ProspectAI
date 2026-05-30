@@ -1,21 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Plus, Search } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SkeletonGrid } from "@/components/ui/skeleton";
 import { ProspectCard, ProspectView } from "@/components/prospects/prospect-card";
+import { useCachedFetch } from "@/hooks/use-cached-fetch";
 import { useDebounce } from "@/hooks/use-debounce";
 
 export default function ProspectsPage() {
-  const [prospects, setProspects] = useState<ProspectView[]>([]);
+  const { data: prospects = [], loading } = useCachedFetch<ProspectView[]>("/api/prospects", []);
   const [query, setQuery] = useState("");
   const debounced = useDebounce(query);
-  useEffect(() => {
-    fetch("/api/prospects").then(async (response) => response.ok && setProspects(await response.json()));
-  }, []);
   const filtered = useMemo(
     () =>
       prospects.filter((prospect) =>
@@ -43,7 +42,16 @@ export default function ProspectsPage() {
         <Search size={16} />
         <Input placeholder="Search prospects" value={query} onChange={(event) => setQuery(event.target.value)} />
       </div>
-      <div className="grid grid-3">{filtered.map((prospect) => <ProspectCard key={prospect.id} prospect={prospect} />)}</div>
+      {loading ? (
+        <SkeletonGrid />
+      ) : filtered.length ? (
+        <div className="grid grid-3">{filtered.map((prospect) => <ProspectCard key={prospect.id} prospect={prospect} />)}</div>
+      ) : (
+        <div className="card">
+          <h2>No prospects found</h2>
+          <p className="muted">Add a prospect or adjust your search.</p>
+        </div>
+      )}
     </>
   );
 }

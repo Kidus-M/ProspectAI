@@ -3,14 +3,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { RefreshCw, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Markdown } from "@/components/ui/markdown";
+import { Skeleton } from "@/components/ui/skeleton";
 import { MessageOutput, MessageView } from "@/components/compose/message-output";
+import { invalidateCachedFetch, useCachedFetch } from "@/hooks/use-cached-fetch";
 
 type Option = { id: string; name: string; description?: string; content?: string; synthesizedContext?: string; title?: string; company?: string };
 
 export function ComposeForm() {
-  const [offerings, setOfferings] = useState<Option[]>([]);
-  const [prompts, setPrompts] = useState<Option[]>([]);
-  const [prospects, setProspects] = useState<Option[]>([]);
+  const { data: offerings = [], loading: offeringsLoading } = useCachedFetch<Option[]>("/api/offerings", []);
+  const { data: prompts = [], loading: promptsLoading } = useCachedFetch<Option[]>("/api/prompts", []);
+  const { data: prospects = [], loading: prospectsLoading } = useCachedFetch<Option[]>("/api/prospects", []);
   const [offeringId, setOfferingId] = useState("");
   const [promptId, setPromptId] = useState("");
   const [prospectId, setProspectId] = useState("");
@@ -20,20 +23,19 @@ export function ComposeForm() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    Promise.all([fetch("/api/offerings"), fetch("/api/prompts"), fetch("/api/prospects")])
-      .then(async ([offeringRes, promptRes, prospectRes]) => {
-        const [offeringData, promptData, prospectData] = await Promise.all([offeringRes.json(), promptRes.json(), prospectRes.json()]);
-        setOfferings(offeringData);
-        setPrompts(promptData);
-        setProspects(prospectData);
-        setOfferingId(offeringData[0]?.id ?? "");
-        setPromptId(promptData[0]?.id ?? "");
-        setProspectId(prospectData[0]?.id ?? "");
-      })
-      .catch(() => undefined);
-  }, []);
+    setOfferingId((current) => current || offerings[0]?.id || "");
+  }, [offerings]);
+
+  useEffect(() => {
+    setPromptId((current) => current || prompts[0]?.id || "");
+  }, [prompts]);
+
+  useEffect(() => {
+    setProspectId((current) => current || prospects[0]?.id || "");
+  }, [prospects]);
 
   const prospect = useMemo(() => prospects.find((item) => item.id === prospectId), [prospects, prospectId]);
+  const optionsLoading = offeringsLoading || promptsLoading || prospectsLoading;
 
   async function generate() {
     setLoading(true);
@@ -46,6 +48,8 @@ export function ComposeForm() {
       });
       const data = await response.json();
       if (response.ok) {
+        invalidateCachedFetch("/api/conversations");
+        invalidateCachedFetch("/api/analytics");
         setMessage(data.message ?? { content: data.content });
         return;
       }
@@ -66,6 +70,7 @@ export function ComposeForm() {
   return (
     <div className="compose-grid">
       <div className="card stack">
+        {optionsLoading ? <Skeleton lines={4} style={{ boxShadow: "none" }} /> : null}
         <label className="label">
           Offering
           <select className="select" value={offeringId} onChange={(event) => setOfferingId(event.target.value)}>
@@ -105,17 +110,17 @@ export function ComposeForm() {
             <option value="Lead with a business impact angle.">Business impact</option>
           </select>
         </label>
-        <Button onClick={generate} disabled={loading || !offeringId || !promptId || !prospectId}>
+        <Button onClick={generate} disabled={optionsLoading || loading || !offeringId || !promptId || !prospectId}>
           {loading ? <RefreshCw size={16} /> : <Send size={16} />}
           {loading ? "Generating..." : "Generate message"}
         </Button>
         {error ? <p className="toast">{error}</p> : null}
       </div>
-      <MessageOutput message={message} onDelete={remove} />
+      <MessageOutput message={message} loading={loading} onDelete={remove} />
       <div className="card stack">
         <h2>Prospect context</h2>
         <p className="muted">{prospect ? [prospect.title, prospect.company].filter(Boolean).join(" at ") : "No prospect selected"}</p>
-        <div className="message muted">{prospect?.synthesizedContext || "Add sources to this prospect and synthesize context for better personalization."}</div>
+        <Markdown content={prospect?.synthesizedContext || "Add sources to this prospect and synthesize context for better personalization."} className="muted" />
       </div>
     </div>
   );

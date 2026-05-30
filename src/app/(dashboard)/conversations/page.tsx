@@ -1,19 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { ConversationList } from "@/components/conversations/conversation-list";
+import { SkeletonGrid } from "@/components/ui/skeleton";
+import { useCachedFetch } from "@/hooks/use-cached-fetch";
 
 export default function ConversationsPage() {
-  const [conversations, setConversations] = useState([]);
-  useEffect(() => {
-    fetch("/api/conversations").then(async (response) => response.ok && setConversations(await response.json()));
-  }, []);
+  const { data: conversations = [], loading } = useCachedFetch<any[]>("/api/conversations", []);
 
   return (
     <>
       <PageHeader eyebrow="Conversations" title="Manage replies and follow-ups" description="Keep outreach threads together by prospect." />
-      <ConversationList conversations={conversations} />
+      {loading ? <SkeletonGrid count={4} className="grid grid-2" /> : <ConversationList conversations={conversations} />}
     </>
   );
 }

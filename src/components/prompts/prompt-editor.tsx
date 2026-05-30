@@ -6,6 +6,7 @@ import { Save, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { invalidateCachedFetch } from "@/hooks/use-cached-fetch";
 import { defaultPrompt } from "@/lib/utils";
 
 type Prompt = { id?: string; name: string; content: string; isDefault: boolean };
@@ -27,6 +28,7 @@ export function PromptEditor({ initial }: { initial?: Prompt }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(prompt)
     });
+    invalidateCachedFetch("/api/prompts");
     router.push("/prompts");
     router.refresh();
   }
@@ -34,6 +36,7 @@ export function PromptEditor({ initial }: { initial?: Prompt }) {
   async function remove() {
     if (!initial?.id) return;
     await fetch(`/api/prompts/${initial.id}`, { method: "DELETE" });
+    invalidateCachedFetch("/api/prompts");
     router.push("/prompts");
     router.refresh();
   }

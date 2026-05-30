@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { truncate } from "@/lib/utils";
+import { Markdown } from "@/components/ui/markdown";
 
 export type OfferingView = {
   id: string;
@@ -19,7 +19,7 @@ export function OfferingCard({ offering }: { offering: OfferingView }) {
           <h3 style={{ margin: 0 }}>{offering.name}</h3>
           {offering.sourceUrl ? <ExternalLink size={16} /> : null}
         </div>
-        <p className="muted">{truncate(offering.description, 220)}</p>
+        <Markdown content={offering.description} className="muted markdown-preview" />
         {offering.sourceUrl ? <Badge>{offering.sourceUrl}</Badge> : <Badge>Manual</Badge>}
       </Card>
     </Link>
